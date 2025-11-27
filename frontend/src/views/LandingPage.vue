@@ -5,7 +5,7 @@
       <div class="container">
         <a class="navbar-brand fw-bold d-flex align-items-center" href="#">
           <div class="brand-logo me-2">
-            <img src="/img/amitie.jpg" class="img-fluid" alt="logo">
+            <img src="/img/amitie.jpg" class="img-fluid" alt="logo" />
           </div>
           <span>Roti Sehat</span>
         </a>
@@ -43,25 +43,14 @@
         <div class="row align-items-center min-vh-100">
           <div class="col-lg-6">
             <div class="hero-content">
-              <div class="badge bg-warning text-brown mb-3 animate-fadeIn">
-                <i class="fas fa-star me-1"></i> Roti Terbaik di Kota
-              </div>
-              <h1 class="display-3 fw-bold mb-4 animate-fadeInUp">
-                Nikmati <span class="text-warning">Roti Segar</span> Setiap Hari
-              </h1>
-              <p class="lead mb-4 animate-fadeInUp animate-delay-1">
-                Roti buatan tangan dengan bahan berkualitas tinggi, tanpa pengawet, 
-                dan selalu segar setiap hari.
-              </p>
+              <div class="badge bg-warning text-brown mb-3 animate-fadeIn"><i class="fas fa-star me-1"></i> Roti Terbaik di Surabaya</div>
+              <h1 class="display-3 fw-bold mb-4 animate-fadeInUp">Nikmati <span class="text-warning">Roti Segar</span> Setiap Hari</h1>
+              <p class="lead mb-4 animate-fadeInUp animate-delay-1">Roti buatan tangan dengan bahan berkualitas tinggi, tanpa pengawet, dan selalu segar setiap hari.</p>
               <div class="hero-buttons animate-fadeInUp animate-delay-2">
-                <button class="btn btn-warning btn-lg px-4 me-3 shadow-lg" @click="scrollToProducts">
-                  <i class="fas fa-shopping-cart me-2"></i>Lihat Produk
-                </button>
-                <button class="btn btn-outline-light btn-lg px-4" @click="openWhatsApp">
-                  <i class="fab fa-whatsapp me-2"></i>Pesan Sekarang
-                </button>
+                <button class="btn btn-warning btn-lg px-4 me-3 shadow-lg" @click="scrollToProducts"><i class="fas fa-shopping-cart me-2"></i>Lihat Produk</button>
+                <button class="btn btn-outline-light btn-lg px-4" @click="openWhatsApp"><i class="fab fa-whatsapp me-2"></i>Pesan Sekarang</button>
               </div>
-              
+
               <div class="hero-stats mt-5 animate-fadeInUp animate-delay-3">
                 <div class="row">
                   <div class="col-4">
@@ -89,11 +78,7 @@
           <div class="col-lg-6">
             <div class="hero-image-container animate-fadeInRight">
               <div class="hero-image-frame">
-                <img 
-                  src="https://images.unsplash.com/photo-1509440159596-0249088772ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
-                  alt="Roti Segar" 
-                  class="img-fluid hero-image"
-                >
+                <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Roti Segar" class="img-fluid hero-image" />
                 <div class="hero-image-badge">
                   <i class="fas fa-award text-warning"></i>
                   <span>Best Bakery 2023</span>
@@ -103,7 +88,7 @@
           </div>
         </div>
       </div>
-      
+
       <div class="hero-scroll-indicator">
         <div class="scroll-down"></div>
       </div>
@@ -114,9 +99,7 @@
       <div class="container">
         <div class="text-center mb-5">
           <h2 class="display-5 fw-bold animate-fadeInUp">Produk Kami</h2>
-          <p class="lead animate-fadeInUp animate-delay-1">
-            Berbagai pilihan roti berkualitas untuk menemani harimu
-          </p>
+          <p class="lead animate-fadeInUp animate-delay-1">Berbagai pilihan roti berkualitas untuk menemani harimu</p>
         </div>
 
         <!-- Loading State -->
@@ -136,44 +119,25 @@
         <!-- Product Filter -->
         <div v-else class="product-filter mb-4 animate-fadeInUp animate-delay-2">
           <div class="d-flex justify-content-center flex-wrap">
-            <button 
-              v-for="category in categories" 
-              :key="category.id"
-              class="filter-btn" 
-              :class="{ active: activeFilter === category.id }" 
-              @click="filterProducts(category.id)"
-            >
+            <button v-for="category in categories" :key="category.id" class="filter-btn" :class="{ active: activeFilter === category.id }" @click="filterProducts(category.id)">
               {{ category.nama_kategori }}
             </button>
           </div>
         </div>
 
         <div v-if="!loading && !error" class="row product-grid">
-          <div 
-            v-for="(product, index) in filteredProducts" 
-            :key="product.id"
-            class="col-lg-4 col-md-6 mb-4"
-          >
-            <div 
-              class="product-card card border-0 shadow-sm h-100"
-              :style="`animation-delay: ${index * 0.1}s`"
-            >
+          <div v-for="(product, index) in filteredProducts" :key="product.id" class="col-lg-4 col-md-6 mb-4">
+            <div class="product-card card border-0 shadow-sm h-100" :style="`animation-delay: ${index * 0.1}s`">
               <div class="card-img-container">
                 <div class="product-badge" v-if="product.isNew">
                   <span class="badge bg-warning text-brown">Baru</span>
                 </div>
                 <div class="product-favorite" @click="toggleFavorite(product)">
-                  <i :class="favorites.some(f => f.id === product.id) ? 'fas' : 'far'" class="fa-heart"></i>
+                  <i :class="favorites.some((f) => f.id === product.id) ? 'fas' : 'far'" class="fa-heart"></i>
                 </div>
-                <img 
-                  :src="'https://test.ubtprojek.com/storage/' + product.gambar_produk" 
-                  :alt="product.gambar_produk" 
-                  class="card-img-top"
-                >
+                <img :src="'https://test.ubtprojek.com/storage/' + product.gambar_produk" :alt="product.gambar_produk" class="card-img-top" />
                 <div class="card-overlay">
-                  <button class="btn btn-primary" @click="openWhatsApp(product)">
-                    <i class="fab fa-whatsapp me-2"></i>Pesan via WA
-                  </button>
+                  <button class="btn btn-primary" @click="openWhatsApp(product)"><i class="fab fa-whatsapp me-2"></i>Pesan via WA</button>
                 </div>
               </div>
               <div class="card-body">
@@ -181,16 +145,9 @@
                 <h5 class="card-title fw-bold">{{ product.nama_produk }}</h5>
                 <p class="card-text text-muted">{{ product.deskripsi_produk }}</p>
                 <div class="d-flex justify-content-between align-items-center mt-3">
-                  <span class="price text-warning fw-bold fs-4">
-                    Rp {{ formatPrice(product.harga_produk) }}
-                  </span>
+                  <span class="price text-warning fw-bold fs-4"> Rp {{ formatPrice(product.harga_produk) }} </span>
                   <div class="rating">
-                    <i 
-                      v-for="star in 5" 
-                      :key="star"
-                      class="fas fa-star"
-                      :class="star <= (product.rating || 5) ? 'text-warning' : 'text-muted'"
-                    ></i>
+                    <i v-for="star in 5" :key="star" class="fas fa-star" :class="star <= (product.rating || 5) ? 'text-warning' : 'text-muted'"></i>
                     <span class="rating-count ms-1">({{ product.reviews || 0 }})</span>
                   </div>
                 </div>
@@ -198,7 +155,7 @@
             </div>
           </div>
         </div>
-        
+
         <!-- <div v-if="!loading && !error" class="text-center mt-5">
           <button class="btn btn-brown btn-lg">
             Lihat Semua Produk
@@ -213,11 +170,9 @@
       <div class="container">
         <div class="text-center mb-5">
           <h2 class="display-5 fw-bold animate-fadeInUp">Apa Kata Mereka</h2>
-          <p class="lead animate-fadeInUp animate-delay-1">
-            Testimoni dari pelanggan setia kami
-          </p>
+          <p class="lead animate-fadeInUp animate-delay-1">Testimoni dari pelanggan setia kami</p>
         </div>
-        
+
         <div class="testimonial-carousel">
           <div class="row">
             <div class="col-md-4 mb-4" v-for="(testimonial, index) in testimonials" :key="index">
@@ -228,7 +183,7 @@
                   </div>
                   <p class="card-text">"{{ testimonial.text }}"</p>
                   <div class="d-flex align-items-center mt-4">
-                    <img :src="testimonial.avatar" :alt="testimonial.name" class="testimonial-avatar rounded-circle">
+                    <img :src="testimonial.avatar" :alt="testimonial.name" class="testimonial-avatar rounded-circle" />
                     <div class="ms-3">
                       <h6 class="mb-0 fw-bold">{{ testimonial.name }}</h6>
                       <small class="text-muted">{{ testimonial.date }}</small>
@@ -249,11 +204,7 @@
           <div class="col-lg-6">
             <div class="about-image-container">
               <div class="about-image-frame">
-                <img 
-                  src="/img/amitie.jpg" 
-                  alt="Tentang Kami" 
-                  class="img-fluid rounded-3 shadow"
-                >
+                <img src="/img/amitie.jpg" alt="Tentang Kami" class="img-fluid rounded-3 shadow" />
               </div>
               <div class="about-experience-badge">
                 <div class="badge-content">
@@ -266,15 +217,9 @@
           <div class="col-lg-6">
             <div class="about-content">
               <h2 class="display-5 fw-bold mb-4">Tentang Roti Sehat</h2>
-              <p class="mb-3">
-                Kami adalah toko roti keluarga yang telah berdiri sejak 2010. 
-                Setiap roti kami dibuat dengan cinta dan bahan berkualitas terbaik.
-              </p>
-              <p class="mb-4">
-                Dengan resep turun-temurun dan proses pembuatan yang higienis, 
-                kami berkomitmen untuk memberikan roti terbaik untuk keluarga Anda.
-              </p>
-              
+              <p class="mb-3">Kami adalah toko roti keluarga yang telah berdiri sejak 2010. Setiap roti kami dibuat dengan cinta dan bahan berkualitas terbaik.</p>
+              <p class="mb-4">Dengan resep turun-temurun dan proses pembuatan yang higienis, kami berkomitmen untuk memberikan roti terbaik untuk keluarga Anda.</p>
+
               <div class="row mb-4">
                 <div class="col-6 mb-3">
                   <div class="feature-box">
@@ -313,7 +258,7 @@
                   </div>
                 </div>
               </div>
-              
+
               <!-- <button class="btn btn-brown btn-lg">
                 Pelajari Lebih Lanjut
                 <i class="fas fa-arrow-right ms-2"></i>
@@ -345,7 +290,7 @@
                         </div>
                         <div class="contact-text">
                           <h6>Alamat</h6>
-                          <p>Jl. Roti No. 123, Jakarta</p>
+                          <p>Jl. Raya Semampir Barat V No.17B, Medokan Semampir, Kec. Sukolilo, Surabaya, Jawa Timur</p>
                         </div>
                       </div>
                       <div class="contact-item">
@@ -354,7 +299,7 @@
                         </div>
                         <div class="contact-text">
                           <h6>Telepon</h6>
-                          <p>+62 812-3456-7890</p>
+                          <p>+ 62 813-3133-6676</p>
                         </div>
                       </div>
                       <div class="contact-item">
@@ -363,7 +308,7 @@
                         </div>
                         <div class="contact-text">
                           <h6>Jam Buka</h6>
-                          <p>Setiap Hari: 06:00 - 20:00 WIB</p>
+                          <p>Setiap Hari: 10:00 - 16:30 WIB</p>
                         </div>
                       </div>
                     </div>
@@ -371,10 +316,7 @@
                   <div class="col-md-6">
                     <h5 class="fw-bold mb-3">Pesan Sekarang</h5>
                     <div class="contact-buttons">
-                      <button 
-                        class="btn btn-success btn-lg w-100 mb-3" 
-                        @click="openWhatsApp"
-                      >
+                      <button class="btn btn-success btn-lg w-100 mb-3" @click="openWhatsApp">
                         <i class="fab fa-whatsapp me-2"></i>
                         Chat WhatsApp
                       </button>
@@ -383,14 +325,14 @@
                         Kirim Email
                       </button>
                     </div>
-                    
+
                     <div class="social-media mt-4">
                       <h6 class="mb-3">Ikuti Kami</h6>
                       <div class="social-icons">
-                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
-                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
-                        <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                        <a href="https://web.facebook.com/profile.php?id=100060741896261" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/rumahkuesanny/" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="https://shopee.co.id/rumahkuesanny/" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.youtube.com/@rumahkuesanny" class="social-icon"><i class="fab fa-youtube"></i></a>
                       </div>
                     </div>
                   </div>
@@ -401,7 +343,7 @@
         </div>
       </div>
     </section>
-    
+
     <!-- CTA Section -->
     <!-- <section class="py-5 bg-brown text-white">
       <div class="container">
@@ -438,172 +380,169 @@ export default {
     return {
       loading: true,
       error: null,
-      activeFilter: 'all',
+      activeFilter: "all",
       favorites: [],
       categories: [],
       products: [],
       testimonials: [
         {
-          name: "Andi Wijaya",
-          text: "Roti di sini benar-benar enak dan segar! Favorit saya adalah roti sobek coklatnya.",
-          avatar: "https://randomuser.me/api/portraits/men/32.jpg",
-          date: "2 hari yang lalu"
+          name: "Slamet Fandika (dika_bj)",
+          text: "Cookies red velvet rumah kue sanny rasanya mahal, manisnya oke, teksturnya oke ada crunchy-crunchy nya.",
+          avatar: "https://yt3.googleusercontent.com/ytc/AIdro_kH_qBIvEdZQ1TJFH9hAU8uyjQcIAmMQLus2ZXv5TN3hYmZ=s160-c-k-c0x00ffffff-no-rj",
+          date: "February 2025",
         },
         {
-          name: "Siti Nurhaliza",
-          text: "Saya sudah pelanggan setia selama 3 tahun. Kualitas roti selalu konsisten dan pelayanannya ramah.",
+          name: "Novita Cahya",
+          text: "Yang makan anak anak, anak anak pas saya tanya bagaimana enak yang mana, yang 1 enak rasa selai yang 1 suka bomboloni diplomat cream. Intinya mereka sama-sama suka.",
           avatar: "https://randomuser.me/api/portraits/women/44.jpg",
-          date: "1 minggu yang lalu"
+          date: "23 Oktober 2025",
         },
         {
-          name: "Budi Santoso",
-          text: "Croissant butternya terenak yang pernah saya coba! Teksturnya pas dan rasanya premium.",
-          avatar: "https://randomuser.me/api/portraits/men/67.jpg",
-          date: "3 hari yang lalu"
-        }
-      ]
+          name: "Ibu Wawali",
+          text: "Pesen cake coklat seperti kemarin enak rasanya. Pesan 2 cake coklat semua.",
+          avatar: "https://randomuser.me/api/portraits/women/17.jpg",
+          date: "18 September 2025",
+        },
+      ],
     };
   },
   computed: {
     filteredProducts() {
-      if (this.activeFilter === 'all') {
+      if (this.activeFilter === "all") {
         return this.products;
       }
-      return this.products.filter(product => product.kategori_id === this.activeFilter);
+      return this.products.filter((product) => product.kategori_id === this.activeFilter);
     },
     totalProducts() {
       return this.products.length;
-    }
+    },
   },
   methods: {
     formatPrice(price) {
-      return new Intl.NumberFormat('id-ID').format(price);
+      return new Intl.NumberFormat("id-ID").format(price);
     },
     scrollToProducts() {
-      document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+      document.getElementById("products").scrollIntoView({ behavior: "smooth" });
     },
     openWhatsApp(product = null) {
-      const phoneNumber = '6281234567890'; // Ganti dengan nomor WhatsApp toko
-      let message = 'Halo, saya ingin memesan roti dari Roti Sehat';
-      
+      const phoneNumber = "6281331336676"; // Ganti dengan nomor WhatsApp toko
+      let message = "Halo, saya ingin memesan roti dari Roti Sehat";
+
       if (product) {
         message = `Halo, saya ingin memesan ${product.nama_produk} - Rp ${this.formatPrice(product.harga_produk)}`;
       }
-      
+
       const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
-      window.open(url, '_blank');
+      window.open(url, "_blank");
     },
     filterProducts(categoryId) {
       this.activeFilter = categoryId;
-      
+
       // Update active button
-      const buttons = document.querySelectorAll('.filter-btn');
-      buttons.forEach(btn => {
-        btn.classList.remove('active');
+      const buttons = document.querySelectorAll(".filter-btn");
+      buttons.forEach((btn) => {
+        btn.classList.remove("active");
       });
-      event.target.classList.add('active');
+      event.target.classList.add("active");
     },
     toggleFavorite(product) {
-      const index = this.favorites.findIndex(item => item.id === product.id);
+      const index = this.favorites.findIndex((item) => item.id === product.id);
       if (index === -1) {
         this.favorites.push(product);
         Swal.fire({
-          icon: 'success',
-          title: 'Ditambahkan ke Favorit',
+          icon: "success",
+          title: "Ditambahkan ke Favorit",
           text: `${product.nama_produk} telah ditambahkan ke daftar favorit`,
           timer: 1500,
-          showConfirmButton: false
+          showConfirmButton: false,
         });
       } else {
         this.favorites.splice(index, 1);
         Swal.fire({
-          icon: 'info',
-          title: 'Dihapus dari Favorit',
+          icon: "info",
+          title: "Dihapus dari Favorit",
           text: `${product.nama_produk} telah dihapus dari daftar favorit`,
           timer: 1500,
-          showConfirmButton: false
+          showConfirmButton: false,
         });
       }
     },
     async fetchCategories() {
       try {
         const response = await axios.get(`${import.meta.env.VITE_API_ENDPOINT}/kategori/list`);
-        if (response.data.id === '1') {
+        if (response.data.id === "1") {
           this.categories = response.data.data;
         } else {
-          this.error = 'Gagal memuat data kategori';
+          this.error = "Gagal memuat data kategori";
         }
       } catch (err) {
-        this.error = 'Terjadi kesalahan saat memuat data kategori';
+        this.error = "Terjadi kesalahan saat memuat data kategori";
         console.error(err);
       }
     },
     async fetchProducts() {
       try {
         const response = await axios.get(`${import.meta.env.VITE_API_ENDPOINT}/produk/list `);
-        if (response.data.id === '1') {
-          this.products = response.data.data.map(product => ({
+        if (response.data.id === "1") {
+          this.products = response.data.data.map((product) => ({
             ...product,
             isNew: Math.random() > 0.7, // Random new badge
             rating: 5, // Default rating
-            reviews: Math.floor(Math.random() * 200) + 50 // Random reviews
+            reviews: Math.floor(Math.random() * 200) + 50, // Random reviews
           }));
         } else {
-          this.error = 'Gagal memuat data produk';
+          this.error = "Gagal memuat data produk";
         }
       } catch (err) {
-        this.error = 'Terjadi kesalahan saat memuat data produk';
+        this.error = "Terjadi kesalahan saat memuat data produk";
         console.error(err);
       } finally {
         this.loading = false;
       }
-    }
+    },
   },
   async created() {
     // Fetch data from API
-    await Promise.all([
-      this.fetchCategories(),
-      this.fetchProducts()
-    ]);
-    
+    await Promise.all([this.fetchCategories(), this.fetchProducts()]);
+
     // Add smooth scrolling
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', function (e) {
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener("click", function (e) {
         e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
+        const target = document.querySelector(this.getAttribute("href"));
         if (target) {
-          target.scrollIntoView({ behavior: 'smooth' });
+          target.scrollIntoView({ behavior: "smooth" });
         }
       });
     });
-    
+
     // Add scroll animation
-    window.addEventListener('scroll', () => {
+    window.addEventListener("scroll", () => {
       const scrollPosition = window.scrollY;
-      const navbar = document.querySelector('.navbar');
-      
+      const navbar = document.querySelector(".navbar");
+
       if (scrollPosition > 50) {
-        navbar.classList.add('navbar-scrolled');
+        navbar.classList.add("navbar-scrolled");
       } else {
-        navbar.classList.remove('navbar-scrolled');
+        navbar.classList.remove("navbar-scrolled");
       }
     });
-  }
+  },
 };
 </script>
 
 <style scoped>
 /* Custom Styles */
 .bg-brown {
-  background-color: #8B4513;
+  background-color: #8b4513;
 }
 
 .text-brown {
-  color: #8B4513;
+  color: #8b4513;
 }
 
 .btn-brown {
-  background-color: #8B4513;
+  background-color: #8b4513;
   color: white;
   border: none;
 }
@@ -614,12 +553,12 @@ export default {
 }
 
 .btn-outline-brown {
-  border-color: #8B4513;
-  color: #8B4513;
+  border-color: #8b4513;
+  color: #8b4513;
 }
 
 .btn-outline-brown:hover {
-  background-color: #8B4513;
+  background-color: #8b4513;
   color: white;
 }
 
@@ -638,7 +577,7 @@ export default {
   width: 40px;
   height: 40px;
   background-color: #fff;
-  color: #8B4513;
+  color: #8b4513;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -660,7 +599,7 @@ export default {
   left: 0;
   width: 100%;
   height: 100%;
-  background: url('https://images.unsplash.com/photo-1509440159596-0249088772ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+  background: url("https://images.unsplash.com/photo-1509440159596-0249088772ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80") center/cover no-repeat;
   z-index: -2;
 }
 
@@ -706,7 +645,7 @@ export default {
   bottom: 20px;
   right: -10px;
   background-color: #fff;
-  color: #8B4513;
+  color: #8b4513;
   padding: 10px 20px;
   border-radius: 30px;
   font-weight: bold;
@@ -785,7 +724,7 @@ export default {
 .filter-btn {
   background: transparent;
   border: 1px solid #ddd;
-  color: #8B4513;
+  color: #8b4513;
   padding: 8px 20px;
   border-radius: 30px;
   margin: 0 5px 10px;
@@ -793,10 +732,11 @@ export default {
   transition: all 0.3s ease;
 }
 
-.filter-btn:hover, .filter-btn.active {
-  background-color: #8B4513;
+.filter-btn:hover,
+.filter-btn.active {
+  background-color: #8b4513;
   color: white;
-  border-color: #8B4513;
+  border-color: #8b4513;
 }
 
 .product-card {
@@ -856,7 +796,7 @@ export default {
 }
 
 .product-favorite i {
-  color: #8B4513;
+  color: #8b4513;
 }
 
 .card-overlay {
@@ -879,7 +819,7 @@ export default {
 
 .product-category {
   font-size: 0.8rem;
-  color: #8B4513;
+  color: #8b4513;
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 1px;
@@ -934,7 +874,7 @@ export default {
   right: -20px;
   width: 100px;
   height: 100px;
-  background-color: #8B4513;
+  background-color: #8b4513;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -998,7 +938,7 @@ export default {
 }
 
 .contact-icon i {
-  color: #8B4513;
+  color: #8b4513;
   font-size: 1.2rem;
 }
 
@@ -1015,12 +955,12 @@ export default {
   align-items: center;
   justify-content: center;
   margin-right: 10px;
-  color: #8B4513;
+  color: #8b4513;
   transition: all 0.3s ease;
 }
 
 .social-icon:hover {
-  background-color: #8B4513;
+  background-color: #8b4513;
   color: white;
   transform: translateY(-3px);
 }
@@ -1087,29 +1027,29 @@ export default {
     padding: 2rem 0;
     text-align: center;
   }
-  
+
   .hero-content {
     margin-bottom: 3rem;
   }
-  
+
   .hero-image-frame {
     transform: rotate(0);
     max-width: 80%;
     margin: 0 auto;
   }
-  
+
   .hero-stats {
     margin-top: 2rem;
   }
-  
+
   .stat-item {
     margin-bottom: 1rem;
   }
-  
+
   .about-image-container {
     margin-bottom: 2rem;
   }
-  
+
   .about-experience-badge {
     bottom: 10px;
     right: 10px;
